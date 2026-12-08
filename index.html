@@ -1,0 +1,799 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>NSCT Prep Pakistan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: exam-hall clarity. Sticky nav, view-per-hash single page, the 50-mark pass line as the recurring motif. */
+:root{
+  --paper:#F3F6F5; --surface:#FFFFFF; --sunk:#E8EEEC; --ink:#0F1D2A; --muted:#566A6E; --line:#D6DFDC;
+  --jade:#0B7A5C; --jade-ink:#FFFFFF; --jade-soft:#DCEFE7; --amber:#A9690F; --amber-soft:#F7EBD6;
+  --rose:#C0392F; --rose-soft:#F8E2DF; --sky:#2563A8; --sky-soft:#E0EAF6;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0C1417; --surface:#131F23; --sunk:#0F1A1D; --ink:#E4EDEB; --muted:#93A6A7; --line:#24363A;
+  --jade:#3CC79A; --jade-ink:#06231A; --jade-soft:#123A2F; --amber:#E3A84A; --amber-soft:#3A2A10;
+  --rose:#F07B70; --rose-soft:#3D1D1A; --sky:#7FB2EE; --sky-soft:#17293F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0C1417; --surface:#131F23; --sunk:#0F1A1D; --ink:#E4EDEB; --muted:#93A6A7; --line:#24363A;
+  --jade:#3CC79A; --jade-ink:#06231A; --jade-soft:#123A2F; --amber:#E3A84A; --amber-soft:#3A2A10;
+  --rose:#F07B70; --rose-soft:#3D1D1A; --sky:#7FB2EE; --sky-soft:#17293F; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+a{color:var(--jade)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lede{color:var(--muted);max-width:62ch;font-size:1.05rem}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+/* nav */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:800;font-size:1.15rem;flex:none}
+.brand svg{flex:none}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500;white-space:nowrap;font-size:.95rem}
+.nav a:hover{color:var(--ink);background:var(--sunk)}
+.nav a[aria-current="page"]{color:var(--ink);background:var(--jade-soft)}
+.top .cta{flex:none}
+@media (max-width:720px){.top .wrap{flex-wrap:wrap;gap:0 12px;padding-block:6px}.nav{order:3;flex-basis:100%;padding-bottom:4px}.top .cta{margin-left:auto}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:600;text-decoration:none;border:1.5px solid transparent;transition:transform .15s ease, background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--jade);color:var(--jade-ink)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{padding:7px 14px;font-size:.9rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+section.view{padding-block:40px 72px}
+.stack{display:flex;flex-direction:column;gap:20px}
+.sec{display:flex;flex-direction:column;gap:22px;padding-block:44px 8px}
+.sec-head{display:flex;flex-direction:column;gap:8px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.g5>*,.g2>*,.g3>*{min-width:0}
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:.78rem;padding:3px 9px;border-radius:999px;font-weight:500;white-space:nowrap}
+.pill.good{background:var(--jade-soft);color:var(--jade)}
+.pill.warn{background:var(--amber-soft);color:var(--amber)}
+.pill.bad{background:var(--rose-soft);color:var(--rose)}
+.pill.info{background:var(--sky-soft);color:var(--sky)}
+.note{font-size:.88rem;color:var(--muted)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-block:28px 8px}
+.hero>*{min-width:0}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.hero h1 em{font-style:normal;color:var(--jade)}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:28px}}
+.chart-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 12px}
+.chart-card figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+svg text{font-family:var(--f-mono);fill:var(--muted)}
+svg .lbl-strong{fill:var(--ink);font-weight:600}
+.bar-fail{fill:var(--rose);opacity:.78}
+.bar-pass{fill:var(--jade);opacity:.85}
+.passline{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4}
+.gridline{stroke:var(--line);stroke-width:1}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.stat{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0;display:flex;flex-direction:column;gap:4px}
+.stat b{font-family:var(--f-display);font-size:1.9rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.88rem;color:var(--muted)}
+
+/* domain bars */
+.dbars{display:flex;flex-direction:column;gap:6px}
+.dbar{display:grid;grid-template-columns:minmax(0,15rem) 1fr 4.2rem;align-items:center;gap:14px;padding:8px 10px;border-radius:8px;border:0;background:transparent;color:var(--ink);text-align:left;width:100%}
+button.dbar:hover{background:var(--sunk)}
+.dbar .name{font-weight:500;font-size:.95rem}
+.dbar .track{height:14px;background:var(--sunk);border-radius:4px;position:relative;overflow:visible}
+.dbar .fill{height:100%;border-radius:4px}
+.dbar .track::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;border-left:2px dashed var(--ink);opacity:.55}
+.dbar .val{font-family:var(--f-mono);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.dbar{grid-template-columns:1fr 3.6rem;row-gap:4px}.dbar .track{grid-column:1/-1;grid-row:2}}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.legend .dash{width:0;height:14px;border-left:2px dashed var(--ink);border-radius:0;opacity:.6}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;counter-reset:s}
+.step{border-top:3px solid var(--jade);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.step .n{font-family:var(--f-mono);color:var(--jade);font-weight:600;font-size:.85rem}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* insights */
+.funnel{display:flex;flex-direction:column;gap:10px}
+.frow{display:grid;grid-template-columns:minmax(0,11rem) 1fr;gap:14px;align-items:center}
+.frow .fb{height:34px;background:var(--sky-soft);border-left:4px solid var(--sky);border-radius:4px;display:flex;align-items:center;padding-left:10px;font-family:var(--f-mono);font-weight:600;font-size:.9rem;white-space:nowrap}
+.frow .fl{font-size:.9rem;color:var(--muted)}
+.bands{display:flex;height:40px;border-radius:8px;overflow:hidden}
+.bands div{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.8rem;font-weight:600;color:var(--paper);min-width:0;overflow:hidden}
+.bandlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.bandlist div{border-left:4px solid;padding:4px 10px;display:flex;flex-direction:column}
+.bandlist b{font-family:var(--f-display);font-size:1.3rem}
+.bandlist span{font-size:.82rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.tscroll{overflow-x:auto}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mini{background:var(--sunk);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.mini b{font-family:var(--f-display);font-size:1.6rem}
+.mini span{font-size:.85rem;color:var(--muted)}
+@media (max-width:480px){.split{grid-template-columns:1fr}}
+
+/* syllabus */
+.dcard{display:flex;flex-direction:column;gap:12px}
+.dcard .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dcard ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.93rem;display:flex;flex-direction:column;gap:3px}
+.dcard .foot{margin-top:auto;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+
+/* practice + exam */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:.9rem;font-weight:500}
+.chip[aria-pressed="true"]{border-color:var(--jade);background:var(--jade-soft);color:var(--ink)}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:18px}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qtext{font-size:1.15rem;font-weight:500;line-height:1.5}
+pre.code{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:var(--f-mono);font-size:.9rem;overflow-x:auto;margin:0;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:grid;grid-template-columns:2rem 1fr;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:12px 14px;font-size:1rem;line-height:1.45}
+.opt .k{font-family:var(--f-mono);font-weight:600;width:2rem;height:2rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.85rem}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt.sel{border-color:var(--sky);background:var(--sky-soft)}
+.opt.sel .k{background:var(--sky);color:var(--paper);border-color:var(--sky)}
+.opt.right{border-color:var(--jade);background:var(--jade-soft)}
+.opt.right .k{background:var(--jade);color:var(--jade-ink);border-color:var(--jade)}
+.opt.wrong{border-color:var(--rose);background:var(--rose-soft)}
+.opt.wrong .k{background:var(--rose);color:var(--paper);border-color:var(--rose)}
+.opt[disabled]{cursor:default}
+.opt code,.qtext code{font-family:var(--f-mono);font-size:.92em;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.explain{border-left:4px solid var(--jade);background:var(--sunk);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.95rem}
+.explain.bad{border-left-color:var(--rose)}
+.qnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.progress{height:6px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.progress div{height:100%;background:var(--jade);transition:width .25s ease}
+
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.mode{display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:22px;color:var(--ink)}
+.mode:hover{border-color:var(--jade)}
+.mode .big{font-family:var(--f-display);font-size:2.2rem;font-weight:800;line-height:1}
+.mode p{color:var(--muted);font-size:.93rem}
+.mode .spec{display:flex;gap:8px;flex-wrap:wrap}
+
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
+@media (max-width:900px){.exam{grid-template-columns:1fr}}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);display:flex;flex-direction:column;gap:14px}
+@media (max-width:900px){.side{position:static;order:-1}}
+.timer{font-family:var(--f-mono);font-size:2rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.timer.low{color:var(--rose)}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px}
+.palette button{height:36px;border-radius:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--f-mono);font-size:.8rem;font-weight:500;position:relative}
+.palette button.ans{background:var(--jade-soft);border-color:var(--jade)}
+.palette button.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.palette button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.confirm{border:1.5px solid var(--amber);background:var(--amber-soft);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.confirm .btns{display:flex;gap:8px;flex-wrap:wrap}
+
+.result-hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media (max-width:640px){.result-hero{grid-template-columns:1fr}}
+.gauge{width:180px;height:180px;max-width:100%}
+.gauge .t{stroke:var(--sunk)}
+.gauge text{font-family:var(--f-display);fill:var(--ink)}
+.band-badge{font-family:var(--f-display);font-weight:800;font-size:1.4rem;display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:8px;color:var(--paper)}
+.review{display:flex;flex-direction:column;gap:14px}
+.ritem{border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.ritem .ans{font-size:.93rem}
+.ritem .ans b{font-weight:600}
+
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-family:var(--f-mono);color:var(--jade);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin-top:8px;max-width:70ch}
+
+footer{border-top:1px solid var(--line);background:var(--surface);padding-block:28px}
+footer .wrap{display:flex;flex-direction:column;gap:10px;font-size:.88rem;color:var(--muted)}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="NSCT Prep home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="var(--jade)"/><path d="M8 20V10l7 10V10M19 20l3-10" stroke="var(--jade-ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      NSCT Prep
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#insights">2026 results</a>
+      <a href="#syllabus">Syllabus</a>
+      <a href="#practice">Practice</a>
+      <a href="#mock">Mock test</a>
+      <a href="#progress">My progress</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm cta" href="#mock">Take a mock</a>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" data-view="home">
+  <div class="wrap">
+    <div class="hero">
+      <div class="stack">
+        <span class="eyebrow">National Skill Competency Test · computing graduates</span>
+        <h1>Get past the <em>50-mark</em> line.</h1>
+        <p class="lede">In NSCT 2026, 33,038 final-year computing students sat the test. The national average was <b class="mono">46.28</b> out of 100, and <b class="mono">61.4%</b> scored below the pass mark of 50. Practise all ten tested domains, sit timed mocks, and see where your score would have placed you.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#mock">Start a mock test</a>
+          <a class="btn btn-ghost" href="#practice">Practise by domain</a>
+        </div>
+      </div>
+      <figure class="chart-card" style="margin:0">
+        <div class="eyebrow" style="margin-bottom:6px">NSCT 2026 · candidates per score bracket</div>
+        <div id="heroHist"></div>
+        <figcaption>Each bar is a 10-mark bracket. Red bars fall below the pass mark; the dashed line marks 50.</figcaption>
+      </figure>
+    </div>
+
+    <div class="sec">
+      <div class="stats">
+        <div class="stat"><b>40,784</b><span>students registered</span></div>
+        <div class="stat"><b>33,038</b><span>sat the test</span></div>
+        <div class="stat"><b>188</b><span>universities</span></div>
+        <div class="stat"><b>165</b><span>centres in 112 cities</span></div>
+        <div class="stat"><b>4–5 Apr</b><span>2026 test dates</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <span class="eyebrow">Domain averages, national</span>
+        <h2>Where candidates lost marks</h2>
+        <p class="lede">Average score in each of the ten NSCT domains. Every domain except Web Development sat at or below the 50% line. Tap a domain to practise it.</p>
+      </div>
+      <div class="panel">
+        <div class="dbars" id="homeDomains"></div>
+        <div class="legend" style="margin-top:14px"><span><i style="background:var(--rose)"></i>Below 45%</span><span><i style="background:var(--amber)"></i>45–50%</span><span><i style="background:var(--jade)"></i>Above 50%</span><span><i class="dash"></i>50% pass line</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <span class="eyebrow">A four-week routine</span>
+        <h2>How to prepare here</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">Step 1</span><h3>Diagnose</h3><p>Take the 20-question sprint mock. It covers every domain, so you see your weak spots in under half an hour.</p></div>
+        <div class="step"><span class="n">Step 2</span><h3>Target</h3><p>Open the syllabus for your two or three lowest domains. Operating Systems and Networks hurt most candidates in 2026.</p></div>
+        <div class="step"><span class="n">Step 3</span><h3>Practise</h3><p>Drill one domain at a time with instant explanations. Your accuracy per domain is saved in this browser.</p></div>
+        <div class="step"><span class="n">Step 4</span><h3>Simulate</h3><p>Sit the full 100-question, 120-minute mock. Compare your score with the 2026 national distribution.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="view" data-view="insights" hidden>
+  <div class="wrap stack">
+    <div class="sec-head">
+      <span class="eyebrow">Source: HEC NSCT 2026 Overview Report and announcement</span>
+      <h2>NSCT 2026 in numbers</h2>
+      <p class="lede">HEC ran the first National Skill Competency Test with the Virtual University of Pakistan on 4–5 April 2026. Students in the 7th and 8th semesters of computing programmes took part. These are the national results.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="panel stack">
+        <h3>From upload to exam hall</h3>
+        <div class="funnel" id="funnel"></div>
+        <p class="note">33,038 candidates appeared. That is 2.5 times the 9,253 who sat the 2024 HEC Centralized Test for IT Graduates.</p>
+      </div>
+      <div class="panel stack">
+        <h3>Score distribution</h3>
+        <div id="bigHist"></div>
+        <p class="note">The 40–49 bracket held 10,323 candidates. Only 13.6% scored 60 or above, close to 13.9% in 2024.</p>
+      </div>
+    </div>
+
+    <div class="panel stack">
+      <div class="row" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3>Results on the HEC grading scale</h3><span class="pill bad">82.7% at D or F</span></div>
+      <div class="bands" id="bands" role="img" aria-label="Grade distribution: F 61.4%, D 21.3%, C 13.2%, B 3.6%, A 0.4%"></div>
+      <div class="bandlist" id="bandlist"></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="panel stack">
+        <h3>Pass rate by province and region</h3>
+        <div class="dbars" id="provinces"></div>
+      </div>
+      <div class="panel stack">
+        <h3>Gender and location</h3>
+        <div class="split">
+          <div class="mini"><span>Male candidates</span><b class="mono">39.5%</b><span>pass rate of 21,047</span></div>
+          <div class="mini"><span>Female candidates</span><b class="mono">37.0%</b><span>pass rate of 11,990</span></div>
+          <div class="mini"><span>Urban candidates</span><b class="mono">40.5–44.5%</b><span>pass rate, female to male</span></div>
+          <div class="mini"><span>Rural candidates</span><b class="mono">26–28%</b><span>pass rate, both genders</span></div>
+        </div>
+        <p class="note">The gender gap was 2.5 points. Location mattered far more: urban candidates had roughly a 15-point advantage.</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="panel stack">
+        <h3>Accuracy by question type</h3>
+        <div class="dbars" id="tiers"></div>
+        <p class="note">Understanding questions test recall and definitions. Application questions apply a known rule. Analysis questions involve debugging, design and multi-step logic. Every question in this site's bank is tagged with one of these tiers.</p>
+      </div>
+      <div class="panel stack">
+        <h3>Domain averages</h3>
+        <div class="dbars" id="insDomains"></div>
+      </div>
+    </div>
+
+    <div class="panel stack">
+      <h3>Notes from the HEC report</h3>
+      <div class="tscroll"><table>
+        <thead><tr><th>Finding</th><th class="num">Figure</th></tr></thead>
+        <tbody>
+          <tr><td>Highest university pass rate (Habib University)</td><td class="num">96.5%</td></tr>
+          <tr><td>ITU Punjab, FAST-NUCES, NUST pass rates</td><td class="num">90.4 / 89.5 / 89.2%</td></tr>
+          <tr><td>UET Lahore pass rate, 2024 to 2026</td><td class="num">70.0 → 82.1%</td></tr>
+          <tr><td>Largest participating institution (Virtual University)</td><td class="num">3,135</td></tr>
+          <tr><td>Top-30 national students from Virtual University</td><td class="num">7</td></tr>
+          <tr><td>Highest individual scores reported</td><td class="num">96 / 100</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Full details: <a href="https://www.hec.gov.pk/english/HECAnnouncements/Pages/NSCT-Result.aspx" target="_blank" rel="noopener">HEC NSCT result page</a> and the <a href="https://www.hec.gov.pk/english/scholarshipsgrants/Documents/Complete%20NSCT%20Report%20and%20Analytics.pdf" target="_blank" rel="noopener">complete NSCT report (PDF)</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SYLLABUS -->
+<section class="view" data-view="syllabus" hidden>
+  <div class="wrap stack">
+    <div class="sec-head">
+      <span class="eyebrow">Test format and the ten domains</span>
+      <h2>What the NSCT covers</h2>
+      <p class="lede">The NSCT is a computer-based multiple-choice test of core computing skills. Domains are ordered below from weakest to strongest national average, so the top of the list is where most candidates have the most to gain.</p>
+    </div>
+    <div class="fmt">
+      <div class="mini"><span>Format</span><b>MCQ, CBT</b><span>computer-based, at test centres</span></div>
+      <div class="mini"><span>Questions</span><b class="mono">~100</b><span>as reported by preparation sites</span></div>
+      <div class="mini"><span>Session length</span><b class="mono">120 min</b><span>as reported in news coverage</span></div>
+      <div class="mini"><span>Pass mark</span><b class="mono">50 / 100</b><span>per the HEC report</span></div>
+      <div class="mini"><span>Domains</span><b class="mono">10</b><span>three cognitive tiers</span></div>
+    </div>
+    <p class="note">HEC has not published an official blueprint with question counts per domain. The question count and timing come from news and preparation sources. Check <a href="https://www.hec.gov.pk" target="_blank" rel="noopener">hec.gov.pk</a> for the next notification.</p>
+    <div class="grid g3" id="syllabusGrid"></div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section class="view" data-view="practice" hidden>
+  <div class="wrap stack" id="practiceRoot"></div>
+</section>
+
+<!-- MOCK -->
+<section class="view" data-view="mock" hidden>
+  <div class="wrap stack" id="mockRoot"></div>
+</section>
+
+<!-- PROGRESS -->
+<section class="view" data-view="progress" hidden>
+  <div class="wrap stack" id="progressRoot"></div>
+</section>
+
+<!-- FAQ -->
+<section class="view" data-view="faq" hidden>
+  <div class="wrap stack" style="max-width:820px">
+    <div class="sec-head">
+      <span class="eyebrow">Questions students ask</span>
+      <h2>About the NSCT</h2>
+    </div>
+    <div>
+      <details open><summary>What is the NSCT?</summary><p>The National Skill Competency Test is an HEC initiative that benchmarks the skills of final-year computing students against industry needs. The first edition ran on 4–5 April 2026, conducted with the Virtual University of Pakistan at 165 centres in 112 cities.</p></details>
+      <details><summary>Who has to take it?</summary><p>In 2026, students in the 7th and 8th semesters of computing programmes were eligible: CS, IT, SE, AI, Data Science and related degrees. 40,784 registered and 33,038 sat the test.</p></details>
+      <details><summary>What is the pass mark?</summary><p>The HEC report treats 50 out of 100 as the pass line and maps scores to the HEC grading scale: F below 50, D 50–57, C 58–67, B 68–79, A 80 and above. This site uses the same bands for your mock results.</p></details>
+      <details><summary>Which domains are tested?</summary><p>Programming (C++, Java, Python), Data Structures and Algorithms, Operating Systems, Computer Networks and Cloud Computing, Database Systems, Software Engineering, Web Development, AI/Machine Learning and Data Analytics, Cyber Security, and Problem Solving and Analytical Skills.</p></details>
+      <details><summary>Why do university results matter?</summary><p>HEC published university-wise pass rates, a list of the bottom 20% of institutions, and a student advisory about suspended computing programmes. Your result also reflects on your department, so many universities now run preparation drives.</p></details>
+      <details><summary>Are these the real exam questions?</summary><p>No. Every question here is an original practice item written to match the domains and the three cognitive tiers described in the HEC report. Use them to find gaps, then study from your course textbooks.</p></details>
+      <details><summary>Where is my progress stored?</summary><p>In this browser only. Nothing is sent anywhere. Clearing site data or switching devices resets it.</p></details>
+      <details><summary>Is this site run by HEC?</summary><p>No. NSCT Prep is an independent study aid. Official announcements, results and registration are on <a href="https://www.hec.gov.pk/english/HECAnnouncements/Pages/NSCT-Result.aspx" target="_blank" rel="noopener">hec.gov.pk</a>.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="#insights">2026 results</a><a href="#syllabus">Syllabus</a><a href="#practice">Practice</a><a href="#mock">Mock test</a><a href="#faq">FAQ</a>
+      <a href="https://www.hec.gov.pk/english/HECAnnouncements/Pages/NSCT-Result.aspx" target="_blank" rel="noopener">Official HEC NSCT page</a>
+    </div>
+    <p>NSCT Prep is an independent study aid and is not affiliated with the Higher Education Commission. Statistics come from HEC's NSCT 2026 announcement and Overview Report. Practice questions are original.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>n.toLocaleString("en-US");
+// inline `code` in question text
+const rich=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");
+
+/* ---------- Data from HEC ---------- */
+const DOMAINS=[
+ {k:"os",  n:"Operating Systems", avg:33.8, topics:["Processes, threads and context switching","CPU scheduling: FCFS, SJF, Round Robin, priority","Synchronisation: semaphores, mutexes, critical sections","Deadlock conditions, prevention and the Banker's algorithm","Paging, segmentation, page replacement (FIFO, LRU, Optimal)","File systems and disk scheduling"]},
+ {k:"net", n:"Computer Networks & Cloud", avg:39.6, topics:["OSI and TCP/IP layers","IPv4 addressing, subnetting and CIDR","TCP vs UDP, handshake, flow and congestion control","DNS, HTTP/HTTPS, DHCP and common ports","Routing basics: static, RIP, OSPF","Cloud service models (IaaS, PaaS, SaaS), elasticity, virtualisation"]},
+ {k:"dsa", n:"Data Structures & Algorithms", avg:40.2, topics:["Arrays, linked lists, stacks, queues","Trees: BST, heaps, traversals, balancing","Hashing and collision handling","Graphs: BFS, DFS, Dijkstra, MST","Sorting and searching with complexity","Big-O analysis of loops and recursion"]},
+ {k:"db",  n:"Database Systems", avg:42.3, topics:["Relational model, keys and constraints","SQL: joins, GROUP BY, HAVING, subqueries","Functional dependencies and normalisation (1NF–BCNF)","Transactions, ACID and isolation levels","Indexing and query performance","ER modelling"]},
+ {k:"sec", n:"Cyber Security", avg:47.2, topics:["CIA triad and threat types","Symmetric vs asymmetric cryptography, hashing","Web attacks: SQL injection, XSS, CSRF","Authentication, MFA and password storage","Firewalls, IDS/IPS and network security","Social engineering and phishing"]},
+ {k:"prog",n:"Programming (C++/Java/Python)", avg:47.8, topics:["Data types, operators and control flow","Functions, recursion and scope","References, pointers and object identity","OOP: classes, inheritance, polymorphism, encapsulation","Language quirks: integer division, mutability, string equality","Exception handling and basic I/O"]},
+ {k:"ps",  n:"Problem Solving & Analytics", avg:49.1, topics:["Number series and patterns","Logical deduction and syllogisms","Work, rate and time problems","Percentages, averages and ratios","Counting and permutations","Tracing pseudocode"]},
+ {k:"se",  n:"Software Engineering", avg:50.1, topics:["SDLC models: Waterfall, Spiral, Agile, Scrum","Requirements: functional vs non-functional","UML: class, sequence, use-case diagrams","Testing levels and black/white-box techniques","Design principles and patterns","Version control with Git"]},
+ {k:"ai",  n:"AI / ML & Data Analytics", avg:50.8, topics:["Supervised vs unsupervised learning","Regression, classification, clustering","Overfitting, bias-variance, cross-validation","Metrics: accuracy, precision, recall, F1","Neural networks and activation functions","Descriptive statistics for data analysis"]},
+ {k:"web", n:"Web Development", avg:54.1, topics:["HTML semantics and forms","CSS box model, selectors and specificity","JavaScript types, scope, closures and the event loop","HTTP methods and status codes","REST APIs and JSON","Browser security: CORS, cookies, same-origin"]}
+];
+const DM=Object.fromEntries(DOMAINS.map(d=>[d.k,d]));
+const DIST=[19,80,2193,7679,10323,8277,3558,784,108,17]; // 0-9 … 90-100, total 33,038
+const TOTAL=33038;
+const BANDS=[
+ {g:"F",l:"Fail",r:"below 50",n:20294,p:61.4,c:"var(--rose)"},
+ {g:"D",l:"Pass",r:"50–57",n:7052,p:21.3,c:"var(--amber)"},
+ {g:"C",l:"Acceptable",r:"58–67",n:4375,p:13.2,c:"var(--sky)"},
+ {g:"B",l:"Good",r:"68–79",n:1192,p:3.6,c:"var(--jade)"},
+ {g:"A",l:"Excellent",r:"80+",n:125,p:0.4,c:"var(--ink)"}
+];
+const TIERS={U:"Understanding",A:"Application",N:"Analysis"};
+
+/* ---------- Question bank (original items) ---------- */
+// [domain, tier, question, code|null, options[], answerIndex, explanation]
+const QB=[
+["prog","U","In Python 3, what does `7 // 2` evaluate to?",null,["3.5","3","4","3.0"],1,"`//` is floor division. With two integers it returns an int, so 7 // 2 is 3."],
+["prog","A","What does this Java code print?","String s1 = \"hi\";\nString s2 = new String(\"hi\");\nSystem.out.println(s1 == s2);",["true","false","hi","Compilation error"],1,"`==` compares object references. `new String` creates a separate object, so the references differ. Use `equals()` to compare contents."],
+["prog","A","What is printed by this C++ code?","int x = 5;\nint &r = x;\nr++;\ncout << x;",["5","6","Address of x","Undefined behaviour"],1,"`r` is a reference (an alias) to `x`, so incrementing `r` increments `x`."],
+["prog","N","What does the final line print?","def f(a, L=[]):\n    L.append(a)\n    return L\n\nf(1)\nprint(f(2))",["[2]","[1, 2]","[1]","Error"],1,"Default arguments are evaluated once, when the function is defined. The same list is reused across calls, so it holds 1 and then 2."],
+["prog","U","A subclass provides its own version of a method already defined in its parent class. What is this called?",null,["Method overloading","Method overriding","Encapsulation","Abstraction"],1,"Overriding replaces a parent method in a subclass, giving runtime polymorphism. Overloading means same name with different parameters."],
+["prog","A","How many times does this loop body run?","for (int i = 0; i < 10; i += 3) {\n    count++;\n}",["3","4","5","10"],1,"i takes the values 0, 3, 6 and 9. At 12 the condition fails, so the body runs 4 times."],
+["prog","U","Which Java keyword stops a class from being subclassed?",null,["static","private","final","sealed only"],2,"A `final` class cannot be extended. (Java 17 also has `sealed`, which restricts rather than forbids subclassing.)"],
+["prog","N","What does this Python code print?","a = [1, 2, 3]\nb = a\nb.append(4)\nprint(len(a))",["3","4","Error","None"],1,"`b = a` copies the reference, not the list. Both names point to the same list, which now has 4 items."],
+["prog","A","In C++, after `int arr[5] = {1, 2};`, what is the value of `arr[3]`?",null,["Garbage value","0","2","Compilation error"],1,"With a partial initialiser list, the remaining elements are value-initialised to 0."],
+["prog","N","What does `f(7)` return?","int f(int n) {\n    return n <= 1 ? 1 : n * f(n - 2);\n}",["5040","105","48","35"],1,"f(7) = 7 × 5 × 3 × f(1) = 7 × 5 × 3 × 1 = 105."],
+
+["dsa","U","Which data structure works on Last-In, First-Out (LIFO)?",null,["Queue","Stack","Heap","Linked list"],1,"A stack removes the most recently added item first."],
+["dsa","U","What is the worst-case time of binary search on a sorted array of n elements?",null,["O(1)","O(log n)","O(n)","O(n log n)"],1,"Each comparison halves the search range, so at most about log₂ n steps are needed."],
+["dsa","A","Starting with an empty stack: push 1, push 2, push 3, pop, push 4, push 5, pop. What is on top now?",null,["5","4","3","2"],1,"After the operations the stack (bottom to top) is 1, 2, 4. The top is 4."],
+["dsa","A","An in-order traversal of a binary search tree visits keys in which order?",null,["Insertion order","Ascending sorted order","Level by level","Random order"],1,"In-order visits left subtree, node, right subtree. In a BST this gives keys in ascending order."],
+["dsa","U","What is the worst-case time complexity of Quick Sort?",null,["O(n log n)","O(n²)","O(n)","O(log n)"],1,"With consistently bad pivots (for example, an already sorted array and first-element pivot), Quick Sort degrades to O(n²)."],
+["dsa","A","With a good hash function and a bounded load factor, what is the average lookup time in a hash table?",null,["O(1)","O(log n)","O(n)","O(n²)"],0,"Keys spread evenly across buckets, so each lookup checks a constant number of entries on average."],
+["dsa","N","What is the minimum height of a binary tree with 15 nodes, counting height in edges?",null,["2","3","4","15"],1,"A perfect binary tree of height 3 has 2⁴ − 1 = 15 nodes, which is the most compact arrangement."],
+["dsa","A","Which algorithm finds shortest paths from one source in a graph with non-negative edge weights?",null,["Prim's","Kruskal's","Dijkstra's","Depth-first search"],2,"Dijkstra's algorithm handles single-source shortest paths when no edge weight is negative. Prim's and Kruskal's build spanning trees."],
+["dsa","N","What is the time complexity of this code?","for i in range(n):\n    j = 1\n    while j < n:\n        j *= 2",["O(n)","O(n log n)","O(n²)","O(log n)"],1,"The inner loop doubles j, so it runs about log n times. It runs once per outer iteration: n × log n."],
+["dsa","A","Breadth-first search (BFS) relies on which data structure?",null,["Stack","Queue","Priority queue","Hash set only"],1,"BFS visits nodes in the order they were discovered, which is first-in, first-out."],
+
+["os","U","Which CPU scheduling algorithm can cause starvation of long processes?",null,["First-Come, First-Served","Round Robin","Shortest Job First","None of these"],2,"SJF keeps picking short jobs, so a long job can wait indefinitely if short ones keep arriving."],
+["os","U","Which of these is NOT one of the four necessary conditions for deadlock?",null,["Mutual exclusion","Hold and wait","Circular wait","Bounded waiting"],3,"The four Coffman conditions are mutual exclusion, hold and wait, no preemption and circular wait. Bounded waiting is a requirement for critical-section solutions."],
+["os","A","P1, P2 and P3 arrive at time 0 in that order with burst times 24, 3 and 3 ms. Under FCFS, what is the average waiting time?",null,["3 ms","10 ms","17 ms","27 ms"],2,"Waiting times are 0, 24 and 27. The average is 51 / 3 = 17 ms."],
+["os","A","Same processes (bursts 24, 3, 3, all arriving at 0). Under non-preemptive SJF, what is the average waiting time?",null,["3 ms","6 ms","9 ms","17 ms"],0,"SJF runs the 3 ms jobs first. Waiting times are 0, 3 and 6, so the average is 3 ms."],
+["os","U","When does a page fault occur?",null,["When the CPU cache is full","When a referenced page is not in main memory","When two processes share a page","When a page is written to disk"],1,"The MMU raises a page fault when the page being accessed is not loaded in a physical frame. The OS then loads it from disk."],
+["os","A","With 4 KB pages, how many bits of a logical address form the page offset?",null,["10","12","14","32"],1,"4 KB is 4,096 = 2¹² bytes, so 12 bits address a byte within a page."],
+["os","N","Using FIFO replacement with 3 empty frames, how many page faults occur for the reference string 1, 2, 3, 4, 1, 2?",null,["4","5","6","3"],2,"1, 2, 3 fault while filling frames. 4 evicts 1, then 1 evicts 2, then 2 evicts 3. Every reference faults: 6."],
+["os","U","A process calls wait() (P) on a semaphore whose value is 0. What happens?",null,["The value becomes 1","The process blocks until another process signals","The process is terminated","Nothing; wait() is ignored"],1,"wait() can only proceed when the value is positive. Otherwise the caller is blocked until a signal() increments it."],
+["os","U","What is thrashing?",null,["A CPU overheating condition","Heavy paging that leaves little time for useful work","A disk scheduling algorithm","A deadlock between two threads"],1,"When processes lack enough frames, they fault constantly. The system spends most of its time swapping pages."],
+["os","N","How many processes exist after this code runs, including the original?","fork();\nfork();",["2","3","4","8"],2,"The first fork makes 2 processes. Each of them runs the second fork, giving 4."],
+
+["net","U","Which OSI layer is responsible for routing packets between networks?",null,["Data link","Network","Transport","Session"],1,"Layer 3, the network layer, handles logical addressing (IP) and routing."],
+["net","U","Which transport protocol is connectionless?",null,["TCP","UDP","FTP","SMTP"],1,"UDP sends datagrams without a handshake or delivery guarantee."],
+["net","A","How many usable host addresses does a /26 subnet provide?",null,["64","62","30","126"],1,"A /26 leaves 6 host bits: 2⁶ = 64 addresses, minus the network and broadcast addresses, gives 62."],
+["net","A","What is the default port for HTTPS?",null,["80","8080","443","22"],2,"HTTPS uses TCP port 443. HTTP uses 80 and SSH uses 22."],
+["net","U","What does DNS do?",null,["Assigns IP addresses to hosts","Translates domain names to IP addresses","Encrypts web traffic","Routes packets"],1,"DNS resolves names such as hec.gov.pk to IP addresses. Assigning addresses is DHCP's job."],
+["net","A","Which of these is a private IPv4 address?",null,["8.8.8.8","172.32.0.1","192.168.10.5","11.0.0.1"],2,"Private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) and 192.168.0.0/16. 172.32.x.x is public."],
+["net","U","A web email service you use through a browser is an example of which cloud model?",null,["IaaS","PaaS","SaaS","On-premises"],2,"Software as a Service delivers a complete application. You manage none of the infrastructure or platform."],
+["net","N","What is the correct order of the TCP three-way handshake?",null,["SYN, ACK, SYN-ACK","SYN, SYN-ACK, ACK","ACK, SYN, SYN-ACK","SYN-ACK, SYN, ACK"],1,"The client sends SYN, the server replies SYN-ACK, and the client confirms with ACK."],
+["net","A","What subnet mask corresponds to /20?",null,["255.255.255.0","255.255.240.0","255.255.248.0","255.240.0.0"],1,"20 one-bits: 8 + 8 + 4. The third octet is 11110000 = 240, so the mask is 255.255.240.0."],
+["net","N","A cloud app adds servers automatically during peak load and removes them afterwards. Which property is this?",null,["Multi-tenancy","Elasticity","Durability","Virtual LANs"],1,"Elasticity is the ability to scale resources up and down with demand."],
+
+["db","U","Which statement about a primary key is true?",null,["It may contain NULLs","It uniquely identifies each row and cannot be NULL","A table can have several primary keys","It must be a number"],1,"A primary key is unique and not null. A table has one primary key, though it can span several columns."],
+["db","A","Which query counts employees earning more than 50,000?",null,["SELECT SUM(*) FROM employees WHERE salary > 50000;","SELECT COUNT(*) FROM employees WHERE salary > 50000;","SELECT COUNT(salary > 50000) FROM employees;","SELECT * FROM employees HAVING salary > 50000;"],1,"COUNT(*) counts rows that pass the WHERE filter."],
+["db","U","Which normal form removes transitive dependencies?",null,["1NF","2NF","3NF","None"],2,"3NF requires that non-key attributes depend only on the key, not on other non-key attributes."],
+["db","A","Table A has 4 rows and table B has 5 rows. How many rows does A CROSS JOIN B return?",null,["9","20","5","4"],1,"A cross join pairs every row of A with every row of B: 4 × 5 = 20."],
+["db","U","In ACID, what does the I stand for?",null,["Integrity","Isolation","Indexing","Idempotence"],1,"Isolation means concurrent transactions do not see each other's intermediate states."],
+["db","A","Which clause filters groups after GROUP BY?",null,["WHERE","HAVING","ORDER BY","DISTINCT"],1,"WHERE filters rows before grouping. HAVING filters the grouped results, so it can use aggregates."],
+["db","N","customers has 10 rows. 3 customers have no orders; each of the other 7 has exactly 2 orders. How many rows does customers LEFT JOIN orders return?",null,["10","14","17","20"],2,"7 customers × 2 orders = 14 rows, plus 1 row with NULLs for each of the 3 customers without orders: 17."],
+["db","U","What is the main benefit of adding an index to a column?",null,["Faster inserts","Faster lookups on that column","Less storage use","Automatic normalisation"],1,"Indexes speed up searches and joins on the column. They cost extra storage and slow down writes."],
+["db","A","Which command removes a table, including its structure?",null,["DELETE FROM t;","TRUNCATE TABLE t;","DROP TABLE t;","REMOVE TABLE t;"],2,"DROP removes the table definition and data. DELETE and TRUNCATE remove rows but keep the table."],
+["db","N","Relation R(A, B, C) has functional dependencies A → B and B → C. What is the candidate key?",null,["A","B","C","AB"],0,"A determines B, and B determines C, so A determines all attributes. Nothing determines A."],
+
+["se","U","Which process model completes phases strictly one after another?",null,["Agile","Spiral","Waterfall","Incremental"],2,"Waterfall moves through requirements, design, implementation, testing and maintenance in sequence."],
+["se","U","In Scrum, what is the fixed-length iteration called?",null,["Epic","Sprint","Milestone","Backlog"],1,"A sprint is a time-box, usually 1 to 4 weeks, that produces a potentially shippable increment."],
+["se","A","Testing a single function in isolation from the rest of the system is called:",null,["Integration testing","System testing","Unit testing","Acceptance testing"],2,"Unit tests check the smallest testable pieces, often with dependencies mocked."],
+["se","U","\"The system must respond to a search within 2 seconds.\" What kind of requirement is this?",null,["Functional","Non-functional","Domain","User story"],1,"It describes a quality (performance), not a behaviour. That makes it non-functional."],
+["se","A","An input accepts ages 18 to 60. A tester tries 17, 18, 60 and 61. Which technique is this?",null,["Equivalence partitioning","Boundary value analysis","Statement coverage","Regression testing"],1,"Boundary value analysis tests values at and just outside the edges of valid ranges."],
+["se","N","A function has three independent if-statements and no loops. What is its cyclomatic complexity?",null,["3","4","6","8"],1,"Cyclomatic complexity = number of decision points + 1 = 3 + 1 = 4."],
+["se","U","Which UML diagram shows the order of messages exchanged between objects over time?",null,["Class diagram","Use-case diagram","Sequence diagram","Deployment diagram"],2,"Sequence diagrams lay out lifelines vertically and messages in time order."],
+["se","A","Which Git command creates a new branch called feature and switches to it?",null,["git branch feature --go","git checkout -b feature","git merge feature","git commit -b feature"],1,"`git checkout -b feature` (or `git switch -c feature`) creates the branch and checks it out."],
+["se","N","Which combination indicates a well-designed module?",null,["High coupling, low cohesion","Low coupling, high cohesion","High coupling, high cohesion","Low coupling, low cohesion"],1,"Low coupling limits ripple effects between modules. High cohesion keeps each module focused on one job."],
+["se","A","Which design pattern ensures a class has only one instance with a global access point?",null,["Factory","Observer","Singleton","Adapter"],2,"Singleton restricts instantiation to one object and exposes it through a static accessor."],
+
+["web","U","Which HTML element represents the top-level heading?",null,["<head>","<h1>","<header>","<title>"],1,"`<h1>` is the highest-level heading. `<head>` holds metadata and `<header>` is a sectioning element."],
+["web","U","Which CSS property controls the space between an element's content and its border?",null,["margin","padding","gap","outline"],1,"Padding sits inside the border. Margin sits outside it."],
+["web","A","What does HTTP status code 404 mean?",null,["Server error","Unauthorised","Not Found","Moved permanently"],2,"404 means the server could not find the requested resource."],
+["web","A","In JavaScript, what does `typeof null` return?",null,["\"null\"","\"undefined\"","\"object\"","\"number\""],2,"This is a long-standing quirk of JavaScript: typeof null is \"object\"."],
+["web","U","Which HTTP method is idempotent and typically replaces a whole resource?",null,["POST","PUT","PATCH","CONNECT"],1,"Repeating the same PUT leaves the resource in the same state. POST usually creates new resources each time."],
+["web","A","What does `console.log(1 + \"2\")` print?",null,["3","12","\"3\"","NaN"],1,"When one operand is a string, + concatenates. The number 1 becomes \"1\", giving \"12\"."],
+["web","N","What does this code print?","for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i));\n}",["0 1 2","3 3 3","0 0 0","undefined ×3"],1,"`var` is function-scoped, so all callbacks share one i. They run after the loop ends, when i is 3. With `let` it would print 0 1 2."],
+["web","U","In what format do REST APIs most commonly exchange data?",null,["CSV","JSON","YAML","Binary only"],1,"JSON is the default for most web APIs because browsers and servers parse it natively."],
+["web","A","Which selector has the highest specificity?",null,["#nav a","ul li a",".menu a.active","a:hover"],0,"An ID outranks any number of classes. #nav a scores (1,0,1); .menu a.active scores (0,2,1)."],
+["web","N","A page on site-a.com calls fetch() to an API on site-b.com and the browser blocks the response. What is the most likely cause?",null,["The API returned JSON","site-b.com did not send a matching Access-Control-Allow-Origin header","fetch() cannot make GET requests","The page used HTTPS"],1,"Browsers enforce the same-origin policy. Cross-origin responses are blocked unless the server allows that origin through CORS headers."],
+
+["ai","U","What does supervised learning require?",null,["Unlabelled data","Labelled training data","A reward signal","No training data"],1,"Supervised models learn a mapping from inputs to known output labels."],
+["ai","U","Which algorithm is used for clustering?",null,["Linear regression","K-Means","Logistic regression","Naive Bayes"],1,"K-Means groups unlabelled points into k clusters around centroids."],
+["ai","A","A model scores 99% on training data but 62% on test data. What is the likely problem?",null,["Underfitting","Overfitting","Data leakage into training","Too few features"],1,"A large gap between training and test performance means the model memorised training noise."],
+["ai","A","What is the formula for precision?",null,["TP / (TP + FN)","TP / (TP + FP)","(TP + TN) / total","FP / (FP + TN)"],1,"Precision asks: of everything predicted positive, how much was actually positive?"],
+["ai","N","A classifier has 90 true positives, 10 false positives and 30 false negatives. What is its recall?",null,["0.90","0.75","0.82","0.67"],1,"Recall = TP / (TP + FN) = 90 / 120 = 0.75."],
+["ai","U","Which activation function outputs values between 0 and 1?",null,["ReLU","Sigmoid","Tanh","Linear"],1,"Sigmoid squashes any input into (0, 1). Tanh outputs (−1, 1) and ReLU is unbounded above."],
+["ai","A","Splitting data into k parts and training k times, each time testing on a different part, is called:",null,["Bootstrapping","k-fold cross-validation","Grid search","Stratified sampling"],1,"k-fold cross-validation gives a more reliable estimate of performance than a single split."],
+["ai","U","Which measure of central tendency is least affected by outliers?",null,["Mean","Median","Range","Variance"],1,"The median depends only on the middle value, so extreme values barely move it."],
+["ai","N","95% of a dataset is negative. A model always predicts negative. What is its accuracy?",null,["5%","50%","95%","100%"],2,"It is right on all negatives: 95% accuracy, while catching zero positives. This is why accuracy misleads on imbalanced data."],
+["ai","A","What can happen if the learning rate in gradient descent is too large?",null,["Training always converges faster","The updates overshoot and may diverge","The model underfits less","Nothing; only epochs matter"],1,"Big steps jump past the minimum. The loss can oscillate or grow."],
+
+["sec","U","What does the CIA triad stand for?",null,["Control, Identity, Access","Confidentiality, Integrity, Availability","Cryptography, Inspection, Authentication","Compliance, Integrity, Audit"],1,"The three core goals of information security are confidentiality, integrity and availability."],
+["sec","U","What is phishing?",null,["Scanning ports on a server","Tricking people with deceptive messages into revealing data","Flooding a server with traffic","Cracking hashes offline"],1,"Phishing is social engineering, usually by email or SMS, aimed at credentials or money."],
+["sec","A","Which is the most effective defence against SQL injection?",null,["Hiding error messages","Parameterised queries (prepared statements)","Using HTTPS","Client-side validation"],1,"Parameterised queries keep user input as data, so it is never executed as SQL."],
+["sec","U","Which of these is a symmetric encryption algorithm?",null,["RSA","AES","ECC","Diffie-Hellman"],1,"AES uses one shared key for encryption and decryption. RSA and ECC are asymmetric."],
+["sec","A","How should a web application store user passwords?",null,["Encrypted with AES","Hashed with MD5","Hashed with a slow, salted algorithm such as bcrypt or Argon2","In plain text over HTTPS"],2,"Slow salted hashes make offline cracking expensive. MD5 is fast and broken; encryption can be reversed."],
+["sec","N","You want to send Ayesha a message only she can read using public-key cryptography. Which key do you encrypt with?",null,["Your private key","Your public key","Ayesha's public key","Ayesha's private key"],2,"Anyone can encrypt with Ayesha's public key, but only her private key can decrypt it."],
+["sec","U","What is the primary job of a firewall?",null,["Remove viruses from files","Filter network traffic according to rules","Back up data","Encrypt hard disks"],1,"A firewall allows or blocks traffic based on rules about addresses, ports and protocols."],
+["sec","A","In a cross-site scripting (XSS) attack, what does the attacker inject?",null,["SQL statements into a database","Malicious scripts into pages other users view","Packets into a router","Fake DNS records"],1,"XSS runs the attacker's JavaScript in victims' browsers, which can steal sessions or data."],
+["sec","U","Multi-factor authentication combines:",null,["Two passwords","Factors from different categories, such as something you know and something you have","A username and a password","Two security questions"],1,"Real MFA uses different factor types: knowledge, possession or inherence (biometrics)."],
+["sec","N","A distributed denial-of-service (DDoS) attack mainly targets which security goal?",null,["Confidentiality","Integrity","Availability","Non-repudiation"],2,"DDoS floods a service so legitimate users cannot reach it."],
+
+["ps","A","What comes next: 2, 6, 12, 20, 30, ?",null,["40","42","44","36"],1,"The terms are n(n + 1): 1·2, 2·3, 3·4, 4·5, 5·6, so next is 6·7 = 42. The gaps also grow by 2 each time."],
+["ps","A","All bloops are razzies. All razzies are lazzies. Which must be true?",null,["All lazzies are bloops","All bloops are lazzies","Some razzies are not bloops","No conclusion is possible"],1,"Bloops sit inside razzies, which sit inside lazzies, so every bloop is a lazzie."],
+["ps","N","A can finish a job in 6 days and B in 3 days. Working together, how long do they take?",null,["4.5 days","2 days","3 days","1.5 days"],1,"Combined rate = 1/6 + 1/3 = 1/2 job per day, so 2 days."],
+["ps","A","What is binary 1011 in decimal?",null,["9","11","13","15"],1,"8 + 0 + 2 + 1 = 11."],
+["ps","A","What is the angle between the hour and minute hands at exactly 3:00?",null,["60°","90°","75°","120°"],1,"Each hour mark is 30°. Three marks apart is 90°."],
+["ps","N","5 machines make 5 widgets in 5 minutes. How long do 100 machines take to make 100 widgets?",null,["100 minutes","20 minutes","5 minutes","1 minute"],2,"Each machine makes one widget in 5 minutes, so 100 machines make 100 widgets in 5 minutes."],
+["ps","A","The average of 5 numbers is 20. Removing one number makes the average of the rest 18. What number was removed?",null,["20","22","28","38"],2,"Total was 100. The remaining four sum to 72. The removed number is 28."],
+["ps","N","A bat and a ball cost Rs 110 together. The bat costs Rs 100 more than the ball. How much is the ball?",null,["Rs 10","Rs 5","Rs 15","Rs 1"],1,"Ball = x, bat = x + 100. 2x + 100 = 110, so x = 5."],
+["ps","A","How many different arrangements can be made from the letters of CODE?",null,["12","16","24","4"],2,"Four distinct letters: 4! = 24."],
+["ps","N","What is the output of this pseudocode?","x = 0\nfor i = 1 to 4\n    x = x + i * i\nprint x",["10","16","30","20"],2,"1 + 4 + 9 + 16 = 30."]
+].map((r,i)=>({id:i,d:r[0],t:r[1],q:r[2],c:r[3],o:r[4],a:r[5],e:r[6]}));
+
+/* ---------- Storage (per browser) ---------- */
+const KEY="nsct-prep-v1";
+const blank=()=>({dom:{},mocks:[]});
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.dom?v:blank()}catch(e){return blank()}}
+function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+function record(d,ok){const s=load();s.dom[d]=s.dom[d]||{c:0,t:0};s.dom[d].t++;if(ok)s.dom[d].c++;save(s)}
+
+/* ---------- Helpers ---------- */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tone=v=>v<45?"var(--rose)":v<50?"var(--amber)":"var(--jade)";
+const toneCls=v=>v<45?"bad":v<50?"warn":"good";
+function band(score){return score>=80?BANDS[4]:score>=68?BANDS[3]:score>=58?BANDS[2]:score>=50?BANDS[1]:BANDS[0]}
+function percentile(score){
+  const b=Math.min(9,Math.floor(score/10));let below=0;
+  for(let i=0;i<b;i++)below+=DIST[i];
+  const within=b===9?(score-90)/11:(score-b*10)/10;
+  return (below+DIST[b]*within)/TOTAL*100;
+}
+function dbarsHTML(rows,opts={}){
+  return rows.map(r=>{
+    const tag=opts.button?"button":"div";
+    const attrs=opts.button?` type="button" data-dom="${r.k}" aria-label="Practise ${esc(r.n)}, national average ${r.v}%"`:"";
+    const w=Math.max(0,Math.min(100,r.v/(opts.max||100)*100));
+    return `<${tag} class="dbar"${attrs}><span class="name">${esc(r.n)}</span><span class="track"><span class="fill" style="display:block;width:${w}%;background:${r.color||tone(r.v)}"></span></span><span class="val">${r.label||r.v.toFixed(1)+"%"}</span></${tag}>`;
+  }).join("");
+}
+
+/* ---------- Histogram SVG ---------- */
+function histogram(el,{h=260,mark}={}){
+  const W=560,H=h,pl=44,pr=10,pt=26,pb=34,iw=W-pl-pr,ih=H-pt-pb,max=11000,bw=iw/10;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Score distribution of 33,038 NSCT 2026 candidates in 10-mark brackets">`;
+  [0,2500,5000,7500,10000].forEach(t=>{const y=pt+ih-t/max*ih;s+=`<line class="gridline" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/><text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="10">${t?t/1000+"k":"0"}</text>`});
+  DIST.forEach((v,i)=>{const bh=v/max*ih,x=pl+i*bw+4,y=pt+ih-bh;
+    s+=`<rect class="${i<5?"bar-fail":"bar-pass"}" x="${x}" y="${y}" width="${bw-8}" height="${Math.max(bh,1)}" rx="3"/>`;
+    s+=`<text x="${x+(bw-8)/2}" y="${y-6}" text-anchor="middle" font-size="10" class="lbl-strong">${v>=1000?(v/1000).toFixed(1)+"k":v}</text>`;
+    s+=`<text x="${pl+i*bw+bw/2}" y="${H-pb+16}" text-anchor="middle" font-size="10">${i*10}${i===9?"+":"s"}</text>`;});
+  const px=pl+5*bw;
+  s+=`<line class="passline" x1="${px}" x2="${px}" y1="${pt-14}" y2="${pt+ih}"/><text x="${px+6}" y="${pt-6}" font-size="11" class="lbl-strong">Pass mark 50</text>`;
+  s+=`<text x="${pl+2*bw}" y="${pt+8}" text-anchor="middle" font-size="11" style="fill:var(--rose);font-weight:600">61.4% below</text>`;
+  if(mark!=null){const mx=pl+Math.min(100,mark)/100*iw;s+=`<line x1="${mx}" x2="${mx}" y1="${pt}" y2="${pt+ih}" stroke="var(--sky)" stroke-width="3"/><circle cx="${mx}" cy="${pt}" r="5" fill="var(--sky)"/><text x="${Math.min(mx+8,W-70)}" y="${pt+28}" font-size="11" style="fill:var(--sky);font-weight:600">You: ${mark}</text>`}
+  s+=`<text x="${pl+iw/2}" y="${H-4}" text-anchor="middle" font-size="10">Marks out of 100</text></svg>`;
+  el.innerHTML=s;
+}
+
+/* ---------- Static renders ---------- */
+function renderStatic(){
+  histogram($("#heroHist"));
+  histogram($("#bigHist"),{h:280});
+  const sorted=DOMAINS.slice().sort((a,b)=>a.avg-b.avg);
+  $("#homeDomains").innerHTML=dbarsHTML(sorted.map(d=>({k:d.k,n:d.n,v:d.avg})),{button:true});
+  $("#insDomains").innerHTML=dbarsHTML(sorted.slice().reverse().map(d=>({n:d.n,v:d.avg})));
+  const F=[["Records uploaded",57241],["Started sign-up",46155],["Registered",40784],["Sat the test",33038]];
+  $("#funnel").innerHTML=F.map(([l,v])=>`<div class="frow"><span class="fl">${l}</span><span class="fb" style="width:${(v/57241*100).toFixed(1)}%">${fmt(v)}</span></div>`).join("");
+  $("#bands").innerHTML=BANDS.map(b=>`<div style="width:${b.p}%;background:${b.c}" title="${b.g}: ${b.p}%">${b.p>=3?b.g:""}</div>`).join("");
+  $("#bandlist").innerHTML=BANDS.map(b=>`<div style="border-color:${b.c}"><span>Grade ${b.g} · ${b.l} · ${b.r}</span><b class="mono">${b.p}%</b><span>${fmt(b.n)} candidates</span></div>`).join("");
+  const P=[["Islamabad (ICT)",52.9],["Sindh",42.0],["Punjab",39.4],["Gilgit-Baltistan",32.6],["Azad Jammu & Kashmir",31.0],["Khyber Pakhtunkhwa",30.2],["Balochistan",29.0]];
+  $("#provinces").innerHTML=dbarsHTML(P.map(([n,v])=>({n,v})));
+  $("#tiers").innerHTML=dbarsHTML([{n:"Understanding",v:49.5},{n:"Application",v:45.1},{n:"Analysis",v:44.8}]);
+  $("#syllabusGrid").innerHTML=DOMAINS.map(d=>{const n=QB.filter(q=>q.d===d.k).length;return `<article class="panel dcard"><div class="row"><h3>${esc(d.n)}</h3><span class="pill ${toneCls(d.avg)}">${d.avg}% avg</span></div><ul>${d.topics.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><div class="foot"><span class="note mono">${n} practice questions</span><button class="btn btn-ghost btn-sm" type="button" data-dom="${d.k}">Practise</button></div></article>`}).join("");
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dom]");if(b&&!b.closest("#practiceRoot")){practice.sel=b.dataset.dom;practice.state=null;location.hash="practice";renderPractice()}});
+
+/* ---------- Question card ---------- */
+function qHTML(q,order,{picked,reveal,num,total}){
+  const L="ABCD";
+  const opts=order.map((oi,pos)=>{
+    let cls="";
+    if(reveal){if(oi===q.a)cls="right";else if(oi===picked)cls="wrong"}
+    else if(oi===picked)cls="sel";
+    return `<button type="button" class="opt ${cls}" data-oi="${oi}" ${reveal?"disabled":""} aria-pressed="${oi===picked}"><span class="k">${L[pos]}</span><span>${rich(q.o[oi])}</span></button>`;
+  }).join("");
+  return `<div class="qmeta"><span class="pill info">${esc(DM[q.d].n)}</span><span class="pill warn">${TIERS[q.t]}</span><span class="note mono" style="margin-left:auto">Q ${num} of ${total}</span></div>
+  <p class="qtext">${rich(q.q)}</p>${q.c?`<pre class="code"><code>${esc(q.c)}</code></pre>`:""}<div class="opts">${opts}</div>`;
+}
+
+/* ---------- Practice ---------- */
+const practice={sel:"all",count:10,state:null};
+function renderPractice(){
+  const root=$("#practiceRoot");const st=practice.state;
+  if(!st){
+    const pool=practice.sel==="all"?QB:QB.filter(q=>q.d===practice.sel);
+    root.innerHTML=`<div class="sec-head"><span class="eyebrow">Untimed · instant feedback</span><h2>Practise by domain</h2><p class="lede">Pick a domain and answer at your own pace. You see the correct answer and the reasoning after each question.</p></div>
+    <div class="panel stack"><h3>Domain</h3><div class="chips" id="pDom"><button type="button" class="chip" data-d="all" aria-pressed="${practice.sel==="all"}">All domains</button>${DOMAINS.map(d=>`<button type="button" class="chip" data-d="${d.k}" aria-pressed="${practice.sel===d.k}">${esc(d.n)}</button>`).join("")}</div>
+    <h3>Number of questions</h3><div class="chips" id="pCount">${[5,10,20].map(n=>`<button type="button" class="chip" data-n="${n}" aria-pressed="${practice.count===n}">${n}</button>`).join("")}</div>
+    <div><button class="btn btn-primary" id="pStart" type="button">Start ${Math.min(practice.count,pool.length)} questions</button></div></div>`;
+    root.querySelectorAll("#pDom .chip").forEach(b=>b.onclick=()=>{practice.sel=b.dataset.d;renderPractice()});
+    root.querySelectorAll("#pCount .chip").forEach(b=>b.onclick=()=>{practice.count=+b.dataset.n;renderPractice()});
+    $("#pStart").onclick=()=>{const qs=shuffle(pool).slice(0,practice.count);practice.state={qs,orders:qs.map(q=>shuffle([0,1,2,3])),i:0,picked:null,score:0};renderPractice();root.scrollIntoView({block:"start"})};
+    return;
+  }
+  if(st.i>=st.qs.length){
+    const pct=Math.round(st.score/st.qs.length*100);
+    root.innerHTML=`<div class="qcard"><span class="eyebrow">Session complete</span><h2>${st.score} of ${st.qs.length} correct · ${pct}%</h2><p class="lede">${pct>=50?"You cleared the 50% line on this set. Try a harder domain or a timed mock.":"Below the 50% line on this set. Reread the explanations, review the syllabus topics, then try again."}</p><div class="qnav"><button class="btn btn-ghost" type="button" id="pAgain">Choose another set</button><a class="btn btn-primary" href="#progress">See my progress</a></div></div>`;
+    $("#pAgain").onclick=()=>{practice.state=null;renderPractice()};return;
+  }
+  const q=st.qs[st.i],reveal=st.picked!=null,ok=st.picked===q.a;
+  root.innerHTML=`<div class="progress" aria-hidden="true"><div style="width:${st.i/st.qs.length*100}%"></div></div>
+  <div class="qcard">${qHTML(q,st.orders[st.i],{picked:st.picked,reveal,num:st.i+1,total:st.qs.length})}
+  ${reveal?`<div class="explain ${ok?"":"bad"}" role="status"><b>${ok?"Correct.":"Not quite."}</b> ${rich(q.e)}</div>`:""}
+  <div class="qnav"><button class="btn btn-ghost btn-sm" type="button" id="pQuit">End session</button>${reveal?`<button class="btn btn-primary" type="button" id="pNext">${st.i+1<st.qs.length?"Next question":"See results"}</button>`:`<span class="note">Choose an answer</span>`}</div></div>`;
+  root.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(st.picked!=null)return;st.picked=+b.dataset.oi;const good=st.picked===q.a;if(good)st.score++;record(q.d,good);renderPractice()});
+  const n=$("#pNext");if(n){n.onclick=()=>{st.i++;st.picked=null;renderPractice()};n.focus()}
+  $("#pQuit").onclick=()=>{st.qs=st.qs.slice(0,st.i+(reveal?1:0));st.i=st.qs.length;renderPractice()};
+}
+
+/* ---------- Mock test ---------- */
+const MODES=[
+ {id:"sprint",name:"Sprint",per:2,min:24,desc:"Two questions from each domain. A quick diagnostic for your first session."},
+ {id:"half",name:"Half test",per:5,min:60,desc:"Five per domain. Builds stamina and gives a reliable domain breakdown."},
+ {id:"full",name:"Full simulation",per:10,min:120,desc:"Every question in the bank: 100 questions in 120 minutes, matching the reported NSCT format."}
+];
+const mock={st:null,timer:null,confirm:false,result:null};
+function startMock(m){
+  const qs=shuffle(DOMAINS.flatMap(d=>shuffle(QB.filter(q=>q.d===d.k)).slice(0,m.per)));
+  mock.st={mode:m,qs,orders:qs.map(()=>shuffle([0,1,2,3])),ans:Array(qs.length).fill(null),flag:Array(qs.length).fill(false),i:0,end:Date.now()+m.min*60000};
+  mock.confirm=false;mock.result=null;
+  clearInterval(mock.timer);mock.timer=setInterval(tick,1000);
+  renderMock();$("#mockRoot").scrollIntoView({block:"start"});
+}
+function tick(){const st=mock.st;if(!st)return;const left=st.end-Date.now();if(left<=0){finishMock();return}const el=$("#mTimer");if(el){el.textContent=clock(left);el.classList.toggle("low",left<5*60000)}}
+const clock=ms=>{const s=Math.max(0,Math.ceil(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
+function finishMock(){
+  const st=mock.st;clearInterval(mock.timer);
+  const per={};st.qs.forEach((q,i)=>{per[q.d]=per[q.d]||{c:0,t:0};per[q.d].t++;if(st.ans[i]===q.a)per[q.d].c++;record(q.d,st.ans[i]===q.a)});
+  const correct=st.qs.filter((q,i)=>st.ans[i]===q.a).length;
+  const score=Math.round(correct/st.qs.length*100);
+  const s=load();s.mocks.unshift({at:Date.now(),mode:st.mode.name,score,correct,n:st.qs.length,used:Math.min(st.mode.min*60000,Date.now()-(st.end-st.mode.min*60000))});s.mocks=s.mocks.slice(0,30);save(s);
+  mock.result={st,per,correct,score};mock.st=null;renderMock();$("#mockRoot").scrollIntoView({block:"start"});
+}
+function renderMock(){
+  const root=$("#mockRoot");
+  if(mock.result)return renderResult(root);
+  const st=mock.st;
+  if(!st){
+    root.innerHTML=`<div class="sec-head"><span class="eyebrow">Timed · exam conditions</span><h2>Mock test</h2><p class="lede">Questions are drawn evenly from all ten domains. Answers are hidden until you submit, like the real CBT. Your score is mapped to the HEC grading scale and compared with the 2026 national distribution.</p></div>
+    <div class="modes">${MODES.map(m=>`<button class="mode" type="button" data-m="${m.id}"><span class="eyebrow">${m.name}</span><span class="big mono">${m.per*10}<span style="font-size:1rem;font-weight:500;color:var(--muted)"> questions</span></span><p>${m.desc}</p><span class="spec"><span class="pill info">${m.min} minutes</span><span class="pill good">Pass at 50%</span></span></button>`).join("")}</div>
+    <p class="note">The timer keeps running if you switch tabs. When time runs out, the test submits automatically.</p>`;
+    root.querySelectorAll(".mode").forEach(b=>b.onclick=()=>startMock(MODES.find(m=>m.id===b.dataset.m)));
+    return;
+  }
+  const q=st.qs[st.i],answered=st.ans.filter(a=>a!=null).length;
+  root.innerHTML=`<div class="exam">
+   <div class="qcard">${qHTML(q,st.orders[st.i],{picked:st.ans[st.i],reveal:false,num:st.i+1,total:st.qs.length})}
+    <div class="qnav"><button class="btn btn-ghost btn-sm" type="button" id="mPrev" ${st.i===0?"disabled":""}>Previous</button>
+    <button class="btn btn-ghost btn-sm" type="button" id="mFlag" aria-pressed="${st.flag[st.i]}">${st.flag[st.i]?"Unflag":"Flag for review"}</button>
+    <button class="btn btn-primary btn-sm" type="button" id="mNext">${st.i+1<st.qs.length?"Next":"Review and submit"}</button></div></div>
+   <aside class="side"><div class="panel stack" style="gap:12px">
+     <div><span class="eyebrow">${esc(st.mode.name)} · time left</span><div class="timer" id="mTimer">${clock(st.end-Date.now())}</div></div>
+     <div class="note mono">${answered} of ${st.qs.length} answered · ${st.flag.filter(Boolean).length} flagged</div>
+     <div class="palette" aria-label="Question palette">${st.qs.map((_,i)=>`<button type="button" data-j="${i}" class="${st.ans[i]!=null?"ans":""} ${st.flag[i]?"flag":""} ${i===st.i?"cur":""}" aria-label="Question ${i+1}${st.ans[i]!=null?", answered":""}${st.flag[i]?", flagged":""}">${i+1}</button>`).join("")}</div>
+     ${mock.confirm?`<div class="confirm" role="alertdialog" aria-label="Confirm submission"><b>Submit now?</b><span class="note">${st.qs.length-answered} unanswered question${st.qs.length-answered===1?"":"s"} will be marked wrong.</span><div class="btns"><button class="btn btn-primary btn-sm" type="button" id="mYes">Submit test</button><button class="btn btn-ghost btn-sm" type="button" id="mNo">Keep working</button></div></div>`:`<button class="btn btn-ghost btn-sm" type="button" id="mSubmit">Submit test</button>`}
+   </div></aside></div>`;
+  root.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const v=+b.dataset.oi;st.ans[st.i]=st.ans[st.i]===v?null:v;renderMock()});
+  root.querySelectorAll(".palette button").forEach(b=>b.onclick=()=>{st.i=+b.dataset.j;renderMock()});
+  $("#mPrev").onclick=()=>{st.i--;renderMock()};
+  $("#mNext").onclick=()=>{if(st.i+1<st.qs.length){st.i++;renderMock()}else{mock.confirm=true;renderMock()}};
+  $("#mFlag").onclick=()=>{st.flag[st.i]=!st.flag[st.i];renderMock()};
+  const s=$("#mSubmit");if(s)s.onclick=()=>{mock.confirm=true;renderMock()};
+  const y=$("#mYes");if(y){y.onclick=finishMock;$("#mNo").onclick=()=>{mock.confirm=false;renderMock()}}
+}
+function renderResult(root){
+  const {st,per,correct,score}=mock.result,b=band(score),pc=percentile(score),pass=score>=50;
+  const C=2*Math.PI*70;
+  const rows=DOMAINS.filter(d=>per[d.k]).map(d=>{const p=per[d.k],v=Math.round(p.c/p.t*100),diff=v-d.avg;return `<tr><td>${esc(d.n)}</td><td class="num">${p.c}/${p.t}</td><td class="num">${v}%</td><td class="num">${d.avg}%</td><td class="num"><span class="pill ${diff>=0?"good":"bad"}">${diff>=0?"+":""}${diff.toFixed(1)}</span></td></tr>`}).join("");
+  const wrong=st.qs.map((q,i)=>({q,i,p:st.ans[i]})).filter(x=>x.p!==x.q.a);
+  root.innerHTML=`<div class="panel result-hero">
+    <svg class="gauge" viewBox="0 0 180 180" role="img" aria-label="Score ${score} out of 100"><circle class="t" cx="90" cy="90" r="70" fill="none" stroke-width="16"/><circle cx="90" cy="90" r="70" fill="none" stroke="${pass?"var(--jade)":"var(--rose)"}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C*score/100} ${C}" transform="rotate(-90 90 90)"/><text x="90" y="98" text-anchor="middle" font-size="44" font-weight="800">${score}</text><text x="90" y="122" text-anchor="middle" font-size="13" style="fill:var(--muted)">out of 100</text></svg>
+    <div class="stack" style="gap:12px;min-width:0">
+      <span class="eyebrow">${esc(st.mode.name)} · ${correct} of ${st.qs.length} correct</span>
+      <h2>${pass?"You cleared the pass line.":"Below the 50-mark pass line."}</h2>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="band-badge" style="background:${b.c}">${b.g}</span><span>HEC grade <b>${b.g}</b> (${b.l}, ${b.r})</span></div>
+      <p class="lede">A score of ${score} would have been higher than about <b class="mono">${pc.toFixed(0)}%</b> of the 33,038 candidates in NSCT 2026.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" type="button" id="rAgain">Take another mock</button><a class="btn btn-ghost" href="#progress">My progress</a></div>
+    </div></div>
+  <div class="panel stack"><h3>Your score against the national curve</h3><div id="rHist"></div></div>
+  <div class="panel stack"><h3>Domain breakdown</h3><div class="tscroll"><table><thead><tr><th>Domain</th><th class="num">Correct</th><th class="num">You</th><th class="num">National</th><th class="num">Gap</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  <div class="stack"><h3>Review ${wrong.length} missed question${wrong.length===1?"":"s"}</h3><div class="review">${wrong.length?wrong.map(x=>`<div class="ritem"><div class="qmeta"><span class="pill info">${esc(DM[x.q.d].n)}</span><span class="pill warn">${TIERS[x.q.t]}</span><span class="note mono" style="margin-left:auto">Q ${x.i+1}</span></div><p style="font-weight:500">${rich(x.q.q)}</p>${x.q.c?`<pre class="code"><code>${esc(x.q.c)}</code></pre>`:""}<p class="ans">Your answer: <b style="color:var(--rose)">${x.p==null?"Not answered":rich(x.q.o[x.p])}</b></p><p class="ans">Correct: <b style="color:var(--jade)">${rich(x.q.o[x.q.a])}</b></p><p class="note">${rich(x.q.e)}</p></div>`).join(""):`<p class="note">No mistakes. Well done.</p>`}</div></div>`;
+  histogram($("#rHist"),{h:260,mark:score});
+  $("#rAgain").onclick=()=>{mock.result=null;renderMock()};
+}
+
+/* ---------- Progress ---------- */
+let resetAsk=false;
+function renderProgress(){
+  const root=$("#progressRoot"),s=load();
+  const rows=DOMAINS.map(d=>{const p=s.dom[d.k];return {d,p,v:p&&p.t?p.c/p.t*100:null}});
+  const tried=rows.filter(r=>r.v!=null);
+  const tot=tried.reduce((a,r)=>({c:a.c+r.p.c,t:a.t+r.p.t}),{c:0,t:0});
+  root.innerHTML=`<div class="sec-head"><span class="eyebrow">Saved in this browser only</span><h2>My progress</h2><p class="lede">Accuracy across every question you have answered in practice and mock tests, set against the 2026 national average for each domain.</p></div>
+  ${tot.t?`<div class="stats"><div class="stat"><b>${tot.t}</b><span>questions answered</span></div><div class="stat"><b>${Math.round(tot.c/tot.t*100)}%</b><span>overall accuracy</span></div><div class="stat"><b>${s.mocks.length}</b><span>mock tests taken</span></div><div class="stat"><b>${s.mocks.length?Math.max(...s.mocks.map(m=>m.score)):"–"}</b><span>best mock score</span></div></div>`:`<div class="panel stack"><h3>Nothing recorded yet</h3><p class="note">Answer a few practice questions or take the sprint mock. Your accuracy per domain will appear here.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#mock">Take the sprint mock</a><a class="btn btn-ghost" href="#practice">Practise a domain</a></div></div>`}
+  <div class="panel stack"><h3>Accuracy by domain</h3><div class="tscroll"><table><thead><tr><th>Domain</th><th class="num">Answered</th><th class="num">You</th><th class="num">National</th><th>Status</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.d.n)}</td><td class="num">${r.p?r.p.t:0}</td><td class="num">${r.v==null?"–":Math.round(r.v)+"%"}</td><td class="num">${r.d.avg}%</td><td>${r.v==null?`<span class="pill info">Not started</span>`:r.v>=60?`<span class="pill good">Strong</span>`:r.v>=50?`<span class="pill warn">Borderline</span>`:`<span class="pill bad">Needs work</span>`}</td><td><button class="btn btn-ghost btn-sm" type="button" data-dom="${r.d.k}" data-prog="1">Practise</button></td></tr>`).join("")}</tbody></table></div></div>
+  ${s.mocks.length?`<div class="panel stack"><h3>Mock history</h3><div class="tscroll"><table><thead><tr><th>Date</th><th>Test</th><th class="num">Correct</th><th class="num">Score</th><th>Grade</th></tr></thead><tbody>${s.mocks.map(m=>{const b=band(m.score);return `<tr><td>${new Date(m.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(m.mode)}</td><td class="num">${m.correct}/${m.n}</td><td class="num">${m.score}</td><td><span class="pill ${m.score>=50?"good":"bad"}">${b.g} · ${b.l}</span></td></tr>`}).join("")}</tbody></table></div></div>`:""}
+  ${tot.t?(resetAsk?`<div class="confirm"><b>Erase all saved progress?</b><span class="note">This removes your domain accuracy and mock history from this browser.</span><div class="btns"><button class="btn btn-primary btn-sm" type="button" id="rsYes">Erase progress</button><button class="btn btn-ghost btn-sm" type="button" id="rsNo">Cancel</button></div></div>`:`<div><button class="btn btn-ghost btn-sm" type="button" id="rsAsk">Reset progress</button></div>`):""}`;
+  const a=$("#rsAsk");if(a)a.onclick=()=>{resetAsk=true;renderProgress()};
+  const y=$("#rsYes");if(y){y.onclick=()=>{save(blank());resetAsk=false;renderProgress()};$("#rsNo").onclick=()=>{resetAsk=false;renderProgress()}}
+}
+
+/* ---------- Router ---------- */
+const VIEWS=["home","insights","syllabus","practice","mock","progress","faq"];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+  document.querySelectorAll("section.view").forEach(s=>s.hidden=s.dataset.view!==v);
+  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  if(v==="practice")renderPractice();
+  if(v==="mock")renderMock();
+  if(v==="progress")renderProgress();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+renderStatic();route();
+})();
+</script>
+
+</body></html>
